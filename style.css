@@ -1,3 +1,51 @@
+/* ========== 1. VARIABLES (light + dark theme) ========== */
+:root {
+    --bg: #f8f5f2;
+    --text: #222222;
+    --heading: #201b2c;
+    --accent: #a65f70;
+    --accent-soft: #e8b4a0;
+    --card-bg: #ffffff;
+    --card-shadow: #00000012;
+    --input-bg: #ffffff;
+    --input-border: #999999;
+    --bar-bg: #201b2c;          /* header + footer */
+    --bar-text: #ffffff;
+    --btn-bg: #a65f70;
+    --btn-text: #ffffff;
+    --space: 20px;
+    --radius: 12px;
+}
+
+/* Follows the visitor's OS setting */
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+        --bg: #14111d;
+        --text: #e8e4ee;
+        --heading: #f3eef8;
+        --accent: #e09bad;
+        --card-bg: #211c2e;
+        --card-shadow: #00000066;
+        --input-bg: #211c2e;
+        --input-border: #5a5470;
+        --bar-bg: #0c0a12;
+    }
+}
+
+/* Manual toggle override */
+:root[data-theme="dark"] {
+    --bg: #14111d;
+    --text: #e8e4ee;
+    --heading: #f3eef8;
+    --accent: #e09bad;
+    --card-bg: #211c2e;
+    --card-shadow: #00000066;
+    --input-bg: #211c2e;
+    --input-border: #5a5470;
+    --bar-bg: #0c0a12;
+}
+
+/* ========== 2. RESET + BASE (mobile first) ========== */
 * {
     margin: 0;
     padding: 0;
@@ -8,28 +56,40 @@ html {
     scroll-behavior: smooth;
 }
 
-body {
-    font-family: Arial, sans-serif;
-    background: #f8f5f2;
-    color: #222;
-    line-height: 1.6;
+img {
+    max-width: 100%;
+    height: auto;
 }
 
+/* ========== 3. GRID: PAGE LAYOUT ========== */
+body {
+    font-family: Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    transition: background .3s, color .3s;
+
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr auto;   /* header / main / footer */
+    min-height: 100vh;
+}
+
+/* ========== 4. HEADER + NAV (Flexbox) ========== */
 header {
-    background: #201b2c;
-    padding: 20px 7%;
+    background: var(--bar-bg);
+    padding: var(--space) 5%;
 }
 
 nav {
     display: flex;
-    justify-content: space-between;
+    flex-direction: column;     /* stacked on mobile */
     align-items: center;
-    flex-wrap: wrap;
-    gap: 20px;
+    gap: var(--space);
 }
 
 .logo {
-    color: #e8b4a0;
+    color: var(--accent-soft);
     font-size: 27px;
     font-weight: bold;
     text-decoration: none;
@@ -37,40 +97,63 @@ nav {
 
 nav ul {
     display: flex;
-    gap: 20px;
-    list-style: none;
+    justify-content: center;
     flex-wrap: wrap;
+    gap: var(--space);
+    list-style: none;
 }
 
 nav ul a {
-    color: white;
+    color: var(--bar-text);
     text-decoration: none;
 }
 
 nav ul a:hover {
-    color: #e8b4a0;
+    color: var(--accent-soft);
 }
 
 .skip-link {
     position: absolute;
     left: 10px;
     top: -100px;
-    background: #201b2c;
-    color: white;
+    background: var(--bar-bg);
+    color: var(--bar-text);
     padding: 10px;
+    z-index: 100;
 }
 
 .skip-link:focus {
     top: 10px;
 }
 
+/* Theme toggle button */
+#theme-toggle {
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    display: grid;
+    place-items: center;
+    font-size: 20px;
+    background: transparent;
+    border: 1px solid var(--accent-soft);
+    border-radius: 50%;
+    color: var(--bar-text);
+}
+
+/* ========== 5. HOME / HERO (Grid) ========== */
 .home {
     min-height: 85vh;
-    padding: 70px 10%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 40px;
+    padding: 50px 7%;
+    display: grid;
+    grid-template-columns: 1fr;     /* one column on mobile */
+    align-content: center;
+    justify-items: center;
+    gap: 30px;
+    text-align: center;
+}
+
+.home-image {
+    order: -1;                      /* image on top on mobile */
 }
 
 .home-content {
@@ -78,12 +161,13 @@ nav ul a:hover {
 }
 
 .home h1 {
-    font-size: 55px;
-    color: #201b2c;
+    font-size: clamp(2.375rem, 1.5rem + 3.5vw, 3.4375rem);  /* 38px -> 55px */
+    color: var(--heading);
+    line-height: 1.2;
 }
 
 .home h2 {
-    color: #a65f70;
+    color: var(--accent);
     margin-bottom: 15px;
 }
 
@@ -92,37 +176,46 @@ nav ul a:hover {
 }
 
 .home-image img {
-    width: 280px;
-    height: 280px;
+    width: 200px;
+    height: 200px;
     object-fit: cover;
     border-radius: 50%;
-    border: 6px solid #e8b4a0;
+    border: 6px solid var(--accent-soft);
 }
 
+/* ========== 6. BUTTONS ========== */
 .btn, button {
     display: inline-block;
-    background: #a65f70;
-    color: white;
+    background: var(--btn-bg);
+    color: var(--btn-text);
     padding: 12px 25px;
     border: none;
     border-radius: 25px;
     text-decoration: none;
     cursor: pointer;
     font-size: 16px;
+    transition: transform .2s, opacity .2s;
 }
 
+.btn:hover, button:hover {
+    transform: translateY(-2px);
+    opacity: .9;
+}
+
+/* ========== 7. SECTIONS + CARDS (Grid) ========== */
 .section {
-    padding: 70px 10%;
+    padding: 50px 7%;
     text-align: center;
 }
 
 .section h2 {
-    font-size: 35px;
+    font-size: clamp(1.75rem, 1rem + 2vw, 2.1875rem);
+    color: var(--heading);
     margin-bottom: 25px;
 }
 
 .section span {
-    color: #a65f70;
+    color: var(--accent);
 }
 
 .section > p {
@@ -131,26 +224,34 @@ nav ul a:hover {
 }
 
 .cards {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 20px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 320px));
+    justify-content: center;        /* 1 col phone, 2 tablet, 3+ desktop */
+    gap: var(--space);
 }
 
 .card {
-    background: white;
+    background: var(--card-bg);
     padding: 30px;
-    border-radius: 12px;
-    flex: 1 1 200px;
-    max-width: 320px;
-    box-shadow: 0 4px 15px #00000012;
+    border-radius: var(--radius);
+    box-shadow: 0 4px 15px var(--card-shadow);
+    transition: transform .25s, box-shadow .25s;
+
+    display: flex;                  /* Flexbox inside each card */
+    flex-direction: column;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 30px var(--card-shadow);
 }
 
 .card h3 {
-    color: #a65f70;
+    color: var(--accent);
     margin-bottom: 10px;
 }
 
+/* ========== 8. FORM (Flexbox) ========== */
 form {
     max-width: 500px;
     margin: auto;
@@ -162,7 +263,9 @@ form {
 
 input, textarea {
     padding: 12px;
-    border: 1px solid #999;
+    background: var(--input-bg);
+    color: var(--text);
+    border: 1px solid var(--input-border);
     border-radius: 6px;
     font: inherit;
 }
@@ -171,44 +274,71 @@ input:focus-visible,
 textarea:focus-visible,
 a:focus-visible,
 button:focus-visible {
-    outline: 3px solid #a65f70;
+    outline: 3px solid var(--accent);
     outline-offset: 3px;
 }
 
+/* ========== 9. FOOTER ========== */
 footer {
-    background: #201b2c;
-    color: white;
+    background: var(--bar-bg);
+    color: var(--bar-text);
     text-align: center;
     padding: 20px;
 }
 
-@media (max-width: 700px) {
+/* ========== 10. MEDIA QUERIES (mobile first: min-width) ========== */
 
-    nav {
-        flex-direction: column;
+/* Tablet and up */
+@media (min-width: 768px) {
+    header {
+        padding-inline: 7%;
     }
 
-    nav ul {
-        justify-content: center;
+    nav {
+        flex-direction: row;
+        justify-content: space-between;
+        flex-wrap: wrap;
     }
 
     .home {
-        flex-direction: column-reverse;
-        text-align: center;
+        padding-inline: 10%;
+        grid-template-columns: 1fr auto;   /* text left, image right */
+        justify-items: stretch;
+        align-items: center;
+        gap: 40px;
+        text-align: left;
     }
 
-    .home h1 {
-        font-size: 38px;
+    .home-image {
+        order: 0;
     }
 
     .home-image img {
-        width: 200px;
-        height: 200px;
+        width: 280px;
+        height: 280px;
+    }
+
+    .section {
+        padding: 70px 10%;
     }
 }
 
+/* Desktop */
+@media (min-width: 1100px) {
+    .home,
+    .section {
+        padding-inline: max(10%, calc((100% - 1100px) / 2));
+    }
+}
+
+/* ========== 11. ACCESSIBILITY ========== */
 @media (prefers-reduced-motion: reduce) {
     html {
         scroll-behavior: auto;
+    }
+
+    * {
+        transition: none !important;
+        animation: none !important;
     }
 }
